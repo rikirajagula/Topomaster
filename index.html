@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TopoMaster - abhikerenbanget</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .dark-theme {
+            background-color: #0f172a;
+            color: #f1f5f9;
+        }
+
+        .glass-morphism {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .card-dark {
+            background: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card-dark:hover {
+            transform: translateY(-10px);
+            border-color: #3b82f6;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #60a5fa 0%, #2dd4bf 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .float-svg { animation: float 5s ease-in-out infinite; }
+        
+        .modal-overlay {
+            background: rgba(2, 6, 23, 0.9);
+            backdrop-filter: blur(8px);
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 100;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        @keyframes swim {
+            0%, 100% { transform: rotate(-5deg) translateY(0); }
+            50% { transform: rotate(5deg) translateY(-5px); }
+        }
+        .cartoon-fish { animation: swim 3s ease-in-out infinite; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+    </style>
+</head>
+<body class="dark-theme overflow-x-hidden">
+
+    <!-- Navigasi -->
+    <nav class="fixed w-full z-40 glass-morphism">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-network-wired text-blue-500 text-lg"></i>
+                    <span class="text-lg font-bold tracking-tight text-slate-100 uppercase italic">Topo<span class="text-blue-500">Master</span></span>
+                </div>
+                
+                <div class="flex items-center">
+                    <button onclick="toggleModal(true)" class="bg-slate-800 hover:bg-blue-600 text-white font-bold px-6 py-2 rounded-xl text-xs tracking-widest transition-all flex items-center shadow-lg border border-white/10 uppercase">
+                        <i class="fas fa-user-circle mr-2 text-blue-400"></i>
+                        <span>Profile</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Konten Utama -->
+    <main>
+        <!-- Bagian Hero -->
+        <section id="home" class="min-h-screen flex items-center px-4 pt-16">
+            <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="inline-block px-4 py-1 bg-blue-900/30 text-blue-400 border border-blue-500/20 rounded-full text-xs font-bold tracking-wider uppercase">
+                        Panduan Jaringan Terlengkap
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-extrabold leading-tight text-white">
+                        Kuasai Struktur <br><span class="gradient-text">Jaringan Komputer</span>
+                    </h1>
+                    <p class="text-lg text-slate-400 leading-relaxed">
+                        Topologi jaringan menentukan jalur fisik atau logis dalam transmisi data. Pelajari arsitektur yang paling efisien untuk skalabilitas dan performa jaringan Anda.
+                    </p>
+                    
+                    <!-- Call to Action Section -->
+                    <div class="space-y-4">
+                        <p class="text-sm text-slate-400 font-medium italic">
+                            If you want to contact me, click the <span class="text-blue-400 font-bold">profile icon</span>.
+                        </p>
+                        <div class="flex space-x-4">
+                            <a href="#about-topology" class="bg-blue-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-700 transition flex items-center shadow-lg shadow-blue-900/20 uppercase text-xs tracking-widest">
+                                Pelajari Dasar <i class="fas fa-arrow-down ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden md:block float-svg text-center">
+                    <svg viewBox="0 0 500 500" class="w-full max-w-md mx-auto drop-shadow-2xl" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="250" cy="250" r="40" fill="#3b82f6" fill-opacity="0.2" stroke="#3b82f6" stroke-width="2"/>
+                        <circle cx="250" cy="250" r="15" fill="#3b82f6"/>
+                        <g stroke="#60a5fa" stroke-width="2" stroke-dasharray="5 5">
+                            <line x1="250" y1="250" x2="100" y2="150" />
+                            <line x1="250" y1="250" x2="400" y2="150" />
+                            <line x1="250" y1="250" x2="100" y2="350" />
+                            <line x1="250" y1="250" x2="400" y2="350" />
+                            <line x1="250" y1="250" x2="250" y2="80" />
+                        </g>
+                        <circle cx="100" cy="150" r="25" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+                        <circle cx="400" cy="150" r="25" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+                        <circle cx="100" cy="350" r="25" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+                        <circle cx="400" cy="350" r="25" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+                        <circle cx="250" cy="80" r="20" fill="#2dd4bf"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Pengantar -->
+        <section id="about-topology" class="py-24 px-4 bg-slate-900/20 relative border-t border-white/5">
+            <div class="max-w-5xl mx-auto">
+                <div class="flex flex-col md:flex-row gap-16 items-start">
+                    <div class="md:w-1/3">
+                        <h2 class="text-4xl font-black italic uppercase tracking-tighter text-white mb-6 leading-none">
+                            Apa itu <br><span class="text-blue-500">Topologi</span> Jaringan?
+                        </h2>
+                        <div class="w-20 h-2 bg-gradient-to-r from-blue-500 to-teal-400 rounded-full mb-8"></div>
+                        <p class="text-slate-400 text-sm leading-relaxed font-medium">
+                            Memahami fondasi arsitektur komunikasi data adalah langkah pertama menjadi seorang Network Engineer handal.
+                        </p>
+                    </div>
+                    
+                    <div class="md:w-2/3 space-y-16">
+                        <div class="space-y-4">
+                            <h3 class="text-xl font-bold text-slate-100 flex items-center uppercase tracking-wider">
+                                <i class="fas fa-info-circle text-blue-500 mr-3"></i> Definisi Fundamental
+                            </h3>
+                            <p class="text-slate-400 leading-loose">
+                                Secara teknis, Topologi Jaringan adalah pemetaan keterhubungan antar node (seperti komputer, printer, atau server) dalam sebuah jaringan melalui media transmisi. Ia tidak hanya sekadar tata letak kabel, tetapi juga aturan main bagaimana data mengalir tanpa bertabrakan. Pemilihan topologi menentukan keberhasilan implementasi jaringan dalam aspek kecepatan (throughput), ketahanan (fault tolerance), dan biaya operasional.
+                            </p>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div class="bg-slate-800/40 p-8 rounded-3xl border border-white/5 hover:border-blue-500/30 transition-all">
+                                <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center text-blue-400 mb-6">
+                                    <i class="fas fa-layer-group text-xl"></i>
+                                </div>
+                                <h4 class="font-bold text-white mb-3 uppercase tracking-tight">Topologi Fisik</h4>
+                                <p class="text-xs text-slate-400 leading-relaxed">Berfokus pada tata letak nyata perangkat, lokasi kabel, dan instalasi fisik peralatan jaringan di lapangan secara visual.</p>
+                            </div>
+                            <div class="bg-slate-800/40 p-8 rounded-3xl border border-white/5 hover:border-teal-500/30 transition-all">
+                                <div class="w-12 h-12 bg-teal-500/20 rounded-xl flex items-center justify-center text-teal-400 mb-6">
+                                    <i class="fas fa-random text-xl"></i>
+                                </div>
+                                <h4 class="font-bold text-white mb-3 uppercase tracking-tight">Topologi Logis</h4>
+                                <p class="text-xs text-slate-400 leading-relaxed">Berfokus pada jalur aliran data secara virtual dalam jaringan, terlepas dari bagaimana bentuk fisik kabelnya (seperti Ethernet atau Token Ring).</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-blue-900/10 p-8 rounded-[2.5rem] border border-blue-500/20">
+                            <h3 class="text-sm font-black text-white uppercase tracking-[0.3em] text-center mb-10">Faktor Penentu Pemilihan</h3>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-8">
+                                <div class="text-center group">
+                                    <div class="text-blue-500 text-2xl mb-3 group-hover:scale-110 transition-transform"><i class="fas fa-money-bill-wave"></i></div>
+                                    <div class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Biaya Instalasi</div>
+                                </div>
+                                <div class="text-center group">
+                                    <div class="text-blue-500 text-2xl mb-3 group-hover:scale-110 transition-transform"><i class="fas fa-expand-arrows-alt"></i></div>
+                                    <div class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Skalabilitas</div>
+                                </div>
+                                <div class="text-center group">
+                                    <div class="text-blue-500 text-2xl mb-3 group-hover:scale-110 transition-transform"><i class="fas fa-shield-alt"></i></div>
+                                    <div class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Keamanan Data</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Katalog Topologi -->
+        <section id="topologies" class="py-24 px-4 bg-slate-900/30 border-y border-white/5">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-20">
+                    <h2 class="text-4xl font-extrabold mb-4 text-white uppercase tracking-tighter italic">Katalog Topologi</h2>
+                    <p class="text-slate-400 max-w-2xl mx-auto font-medium">Pelajari karakteristik unik dari setiap arsitektur jaringan berikut ini.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <!-- Bus -->
+                    <div class="card-dark p-8 rounded-3xl flex flex-col border-t-4 border-t-blue-500">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <div class="w-12 h-12 bg-blue-900/30 rounded-xl flex items-center justify-center text-blue-400 text-xl">
+                                <i class="fas fa-grip-lines"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white uppercase tracking-tight">Topologi Bus</h3>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-6 flex-grow leading-relaxed">
+                            Semua perangkat terhubung ke satu kabel tunggal yang disebut trunk atau backbone. Sangat cocok untuk jaringan kantor kecil yang tidak memiliki banyak lalu lintas data berat.
+                        </p>
+                        <div class="space-y-3 bg-slate-900/50 p-4 rounded-xl border border-white/5">
+                            <div class="flex items-center text-xs text-slate-300"><i class="fas fa-check text-teal-400 mr-2"></i> Sangat mudah ditambah perangkat baru</div>
+                            <div class="flex items-center text-xs text-slate-300"><i class="fas fa-times text-red-400 mr-2"></i> Jika kabel utama putus, seluruh jaringan mati</div>
+                        </div>
+                    </div>
+
+                    <!-- Star -->
+                    <div class="card-dark p-8 rounded-3xl border-blue-500/30 shadow-2xl shadow-blue-900/10 flex flex-col scale-105 z-10 border-2 border-t-4 border-t-blue-400">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center text-white text-xl">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white uppercase tracking-tight">Topologi Star</h3>
+                        </div>
+                        <p class="text-slate-300 text-sm mb-6 flex-grow leading-relaxed">
+                            Arsitektur paling efisien untuk jaringan modern. Setiap komputer terhubung langsung ke switch pusat menggunakan kabel UTP. Jika satu kabel rusak, komputer lain tetap bisa terhubung.
+                        </p>
+                        <div class="space-y-3 bg-blue-900/20 p-4 rounded-xl border border-blue-500/20">
+                            <div class="flex items-center text-xs text-white font-semibold"><i class="fas fa-check text-teal-300 mr-2"></i> Keamanan data lebih tinggi</div>
+                            <div class="flex items-center text-xs text-white font-semibold"><i class="fas fa-times text-red-300 mr-2"></i> Bergantung pada switch pusat</div>
+                        </div>
+                    </div>
+
+                    <!-- Ring -->
+                    <div class="card-dark p-8 rounded-3xl flex flex-col border-t-4 border-t-teal-500">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <div class="w-12 h-12 bg-teal-900/30 rounded-xl flex items-center justify-center text-teal-400 text-xl">
+                                <i class="fas fa-circle-notch"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white uppercase tracking-tight">Topologi Ring</h3>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-6 flex-grow leading-relaxed">
+                            Node membentuk loop tertutup. Data mengalir dari satu node ke node berikutnya hingga mencapai tujuan. Biasanya digunakan di jaringan backbone kecepatan tinggi.
+                        </p>
+                        <div class="space-y-3 bg-slate-900/50 p-4 rounded-xl border border-white/5">
+                            <div class="flex items-center text-xs text-slate-300"><i class="fas fa-check text-teal-400 mr-2"></i> Performa stabil meski traffic berat</div>
+                            <div class="flex items-center text-xs text-slate-300"><i class="fas fa-times text-red-400 mr-2"></i> Troubleshooting fisik sulit</div>
+                        </div>
+                    </div>
+
+                    <!-- Mesh -->
+                    <div class="card-dark p-8 rounded-3xl flex flex-col border-t-4 border-t-purple-500">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <div class="w-12 h-12 bg-purple-900/30 rounded-xl flex items-center justify-center text-purple-400 text-xl">
+                                <i class="fas fa-project-diagram"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white uppercase tracking-tight">Topologi Mesh</h3>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-6 flex-grow leading-relaxed">
+                            Setiap perangkat terhubung langsung ke semua perangkat lainnya. Memberikan redundansi tinggi dan keamanan data yang sangat terjamin.
+                        </p>
+                        <div class="space-y-3 bg-slate-900/50 p-4 rounded-xl border border-white/5">
+                            <div class="flex items-center text-xs text-slate-300"><i class="fas fa-check text-teal-400 mr-2"></i> Toleransi kesalahan maksimal</div>
+                            <div class="flex items-center text-xs text-slate-300"><i class="fas fa-times text-red-400 mr-2"></i> Sangat mahal dan rumit</div>
+                        </div>
+                    </div>
+
+                    <!-- Tree -->
+                    <div class="card-dark p-8 rounded-3xl flex flex-col border-t-4 border-t-yellow-500">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <div class="w-12 h-12 bg-yellow-900/30 rounded-xl flex items-center justify-center text-yellow-400 text-xl">
+                                <i class="fas fa-sitemap"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white uppercase tracking-tight">Topologi Tree</h3>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-6 flex-grow leading-relaxed">
+                            Kombinasi topologi star dan bus. Node disusun secara hierarkis, memudahkan manajemen jaringan berskala sangat besar (kampus/gedung).
+                        </p>
+                        <div class="space-y-3 bg-slate-900/50 p-4 rounded-xl border border-white/5">
+                            <div class="flex items-center text-xs text-slate-300"><i class="fas fa-check text-teal-400 mr-2"></i> Mudah dikembangkan secara hierarkis</div>
+                            <div class="flex items-center text-xs text-slate-300"><i class="fas fa-times text-red-400 mr-2"></i> Bergantung pada backbone pusat</div>
+                        </div>
+                    </div>
+
+                    <!-- Hybrid -->
+                    <div class="card-dark p-8 rounded-3xl flex flex-col border-t-4 border-t-rose-500">
+                        <div class="flex items-center space-x-3 mb-6">
+                            <div class="w-12 h-12 bg-rose-900/30 rounded-xl flex items-center justify-center text-rose-400 text-xl">
+                                <i class="fas fa-infinity"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white uppercase tracking-tight">Topologi Hybrid</h3>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-6 flex-grow leading-relaxed">
+                            Gabungan dua atau lebih jenis topologi berbeda. Memberikan fleksibilitas penuh untuk menyesuaikan kebutuhan spesifik perusahaan.
+                        </p>
+                        <div class="space-y-3 bg-slate-900/50 p-4 rounded-xl border border-white/5">
+                            <div class="flex items-center text-xs text-slate-300"><i class="fas fa-check text-teal-400 mr-2"></i> Fleksibilitas tanpa batas</div>
+                            <div class="flex items-center text-xs text-slate-300"><i class="fas fa-times text-red-400 mr-2"></i> Paling sulit dioperasikan</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Pop-up Profil -->
+    <div id="modalOverlay" class="modal-overlay fixed inset-0 items-center justify-center p-4" onclick="toggleModal(false)">
+        <div class="max-w-xl w-full bg-slate-900 rounded-[2.5rem] shadow-2xl overflow-hidden border border-white/5 transform transition-all duration-300 scale-90" onclick="event.stopPropagation()">
+            <div class="bg-gradient-to-r from-blue-700 to-indigo-900 h-32 relative border-b border-white/5">
+                <button onclick="toggleModal(false)" class="absolute top-6 right-6 text-slate-300 hover:text-white transition bg-black/20 p-2 rounded-full">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="px-8 pb-10 -mt-16 text-center">
+                <div class="relative inline-block mb-4">
+                    <div class="w-32 h-32 rounded-full border-8 border-slate-900 mx-auto overflow-hidden bg-slate-800 shadow-2xl flex items-center justify-center">
+                        <svg viewBox="0 0 100 100" class="w-20 h-20 cartoon-fish" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10 50 Q30 10 70 30 T90 50 T70 70 T30 90 T10 50" fill="#60a5fa"/>
+                            <circle cx="70" cy="40" r="5" fill="white"/>
+                            <circle cx="72" cy="40" r="2" fill="black"/>
+                            <path d="M15 45 L5 40 L5 60 L15 55 Z" fill="#3b82f6"/>
+                        </svg>
+                    </div>
+                    <div class="absolute bottom-1 right-1 w-6 h-6 bg-teal-400 border-2 border-slate-900 rounded-full animate-pulse shadow-teal-500/50 shadow-md"></div>
+                </div>
+                
+                <h2 class="text-3xl font-extrabold text-white mb-1 lowercase tracking-tighter">abhikerenbanget</h2>
+                <p class="text-blue-400 font-bold uppercase text-[12px] tracking-[0.3em] mb-6">S T U D E N T</p>
+                
+                <!-- Tetap Pertahankan About Me -->
+                <div class="text-left bg-slate-800/30 p-6 rounded-3xl border border-white/5 mb-6 backdrop-blur-sm">
+                    <h4 class="font-bold text-blue-400 text-[10px] mb-2 uppercase tracking-widest">About Me:</h4>
+                    <p class="text-slate-400 leading-relaxed font-medium text-sm italic text-center">
+                        Hello! I am a student deeply interested in the world of technology, specifically in computer networking and digital infrastructure.
+                    </p>
+                </div>
+
+                <!-- Bagian Kontak dengan Tulisan "CONTACT HERE" -->
+                <div class="space-y-4">
+                    <div class="flex items-center justify-center space-x-3 mb-2">
+                        <div class="h-px w-8 bg-blue-500/30"></div>
+                        <h4 class="font-black text-white text-[11px] uppercase tracking-[0.4em]">Contact Here</h4>
+                        <div class="h-px w-8 bg-blue-500/30"></div>
+                    </div>
+                    
+                    <div class="flex justify-center space-x-6">
+                        <a href="https://github.com/rikirajagula" target="_blank" class="group flex flex-col items-center">
+                            <div class="w-14 h-14 flex items-center justify-center bg-slate-800 text-white rounded-2xl hover:bg-slate-700 transition-all border border-white/10 shadow-lg group-hover:-translate-y-1">
+                                <i class="fab fa-github text-2xl"></i>
+                            </div>
+                            <span class="text-[8px] text-slate-500 font-bold mt-2 uppercase">Github</span>
+                        </a>
+                        <a href="https://www.instagram.com/abhirizki_?igsh=MTBtbWliMWl3bjI4aw==" target="_blank" class="group flex flex-col items-center">
+                            <div class="w-14 h-14 flex items-center justify-center bg-slate-800 text-white rounded-2xl hover:bg-slate-700 transition-all border border-white/10 shadow-lg group-hover:-translate-y-1">
+                                <i class="fab fa-instagram text-pink-500 text-2xl"></i>
+                            </div>
+                            <span class="text-[8px] text-slate-500 font-bold mt-2 uppercase">Instagram</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950/80 border-t border-white/5 py-12 px-4">
+        <div class="max-w-7xl mx-auto text-center">
+            <p class="text-[10px] text-slate-600 mb-2 uppercase tracking-[0.4em] font-bold">&copy; 2024 abhikerenbanget | Student Portfolio</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleModal(show) {
+            const overlay = document.getElementById('modalOverlay');
+            const modalContent = overlay.querySelector('div');
+            
+            if (show) {
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden'; 
+                setTimeout(() => {
+                    modalContent.classList.replace('scale-90', 'scale-100');
+                }, 10);
+            } else {
+                modalContent.classList.replace('scale-100', 'scale-90');
+                setTimeout(() => {
+                    overlay.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }, 200);
+            }
+        }
+    </script>
+</body>
+</html>
